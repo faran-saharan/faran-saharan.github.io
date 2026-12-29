@@ -193,7 +193,7 @@ main {
   align-items: center;
   padding-top: 24px;
   padding-bottom: 24px;
-  z-index: 2;
+  z-index: 5; /* above the windows so the dropdown isn't hidden behind them */
 }
 
 .logo {
@@ -202,14 +202,102 @@ main {
   text-decoration: none;
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
 .nav-links a {
-  margin-left: 26px;
   color: #c4c6c9;
   text-decoration: none;
 }
 
 .nav-links a:hover {
   color: white;
+}
+
+/* projects dropdown */
+.nav-drop {
+  position: relative;
+}
+
+.nav-drop-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #c4c6c9;
+  cursor: pointer;
+}
+
+.nav-drop-btn:hover {
+  color: white;
+}
+
+.nav-drop-btn span {
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  min-width: 240px;
+  padding: 8px;
+  background-color: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+/* invisible strip so the menu doesn't close while the mouse moves down to it */
+.nav-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  background-color: rgba(232, 121, 249, 0.14);
+  color: white;
+}
+
+.nav-drop.open .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav-drop.open .nav-drop-btn span {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .nav-drop:hover .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
 }
 
 /* the "desk" holds the two windows and the fake cursor */
@@ -971,7 +1059,7 @@ h2::before {
   margin: 80px 0 4px;
 }
 
-/* two big pictures on top, three under them */
+/* the body parts first (three across), then the finished robot big underneath */
 .robot-parts {
   grid-template-columns: repeat(6, 1fr);
   gap: 20px;
@@ -982,7 +1070,7 @@ h2::before {
   grid-column: span 2;
 }
 
-.robot-parts .part:nth-child(-n + 2) {
+.robot-parts .part:nth-child(n + 4) {
   grid-column: span 3;
 }
 
@@ -1387,7 +1475,7 @@ dialog::backdrop {
 
   .robot-parts,
   .robot-parts .part,
-  .robot-parts .part:nth-child(-n + 2) {
+  .robot-parts .part:nth-child(n + 4) {
     grid-template-columns: 1fr;
     grid-column: auto;
   }
@@ -1426,9 +1514,8 @@ dialog::backdrop {
     justify-content: center;
   }
 
-  .nav-links a {
-    margin: 0 5px;
-    font-size: 14px;
+  .nav-links {
+    gap: 20px;
   }
 
   .row {

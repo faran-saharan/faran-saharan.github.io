@@ -300,3 +300,30 @@ async function start() {
 }
 
 start();
+
+// projects dropdown in the nav: tap to open on phones, hover works on computers (in the css)
+const drop = document.querySelector(".nav-drop");
+const dropBtn = drop.querySelector(".nav-drop-btn");
+
+function setDrop(open) {
+  drop.classList.toggle("open", open);
+  dropBtn.setAttribute("aria-expanded", open);
+}
+
+dropBtn.addEventListener("click", () => setDrop(!drop.classList.contains("open")));
+
+// close it after picking a project, clicking somewhere else, or pressing Escape
+drop.querySelectorAll(".nav-menu a").forEach((link) => {
+  link.addEventListener("click", () => {
+    setDrop(false);
+    link.blur();
+  });
+});
+
+document.addEventListener("click", (e) => {
+  if (!drop.contains(e.target)) setDrop(false);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setDrop(false);
+});

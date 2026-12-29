@@ -52,9 +52,16 @@
     <nav class="wrap">
       <a href="#top" class="logo">Faran Saharan</a>
       <div class="nav-links">
-        <a href="#coding">Coding</a>
-        <a href="#robot">Robot</a>
-        <a href="#solidworks">SolidWorks</a>
+        <!-- projects dropdown, opens on hover or tap -->
+        <div class="nav-drop">
+          <button class="nav-drop-btn" aria-expanded="false" aria-controls="project-menu">Projects<span aria-hidden="true">&#9662;</span></button>
+          <div class="nav-menu" id="project-menu">
+            <a href="#robot">Autonomous Robot</a>
+            <a href="#fixture">CMM Inspection Fixture</a>
+            <a href="#arm-sim">Robot Arm Simulator</a>
+            <a href="#rps">Rock Paper Scissors vs AI</a>
+          </div>
+        </div>
         <a href="#experience">Experience</a>
         <a href="resume.pdf">Resume</a>
       </div>
@@ -125,7 +132,7 @@
         <h2 data-type>Coding projects</h2>
         <p class="section-intro">Small things I built to learn, both run right in the browser.</p>
 
-        <article class="project">
+        <article class="project" id="rps">
           <div class="tilt reveal from-left">
             <img src="images/rock-paper-scissors.jpg" alt="The rock paper scissors game reading my hand as scissors and beating the computer's paper" class="shot">
           </div>
@@ -154,7 +161,7 @@
           </div>
         </article>
 
-        <article class="project flip">
+        <article class="project flip" id="arm-sim">
           <a href="https://faran-saharan.github.io/robot-arm-simulator/" class="tilt reveal from-right">
             <img src="images/robot-arm.jpg" alt="The robot arm simulator with the arm reaching inside its blue reach circle" class="shot">
           </a>
@@ -226,11 +233,11 @@
 
           <p class="small-heading robot-sub">The CAD</p>
           <div class="parts robot-parts reveal">
-            <button class="part"><img src="images/robot/cad-assembly.jpg" alt="Full robot assembly in SolidWorks with the arm holding a block"><span>Full assembly</span></button>
-            <button class="part"><img src="images/robot/cad-inside.jpg" alt="See-through view of the base with the Arduino Mega, servo driver, breadboard, battery and motors inside"><span>Inside the base</span></button>
-            <button class="part"><img src="images/robot/cad-side.jpg" alt="Side view of the robot assembly with the arm reaching out"><span>Side view</span></button>
-            <button class="part"><img src="images/robot/cad-base.jpg" alt="The base of the robot body"><span>Base</span></button>
-            <button class="part"><img src="images/robot/cad-lid.jpg" alt="The lid of the robot body"><span>Lid</span></button>
+            <button class="part"><img src="images/robot/cad-base.jpg" alt="The base of the robot body"><span>1. Base</span></button>
+            <button class="part"><img src="images/robot/cad-lid.jpg" alt="The lid of the robot body"><span>2. Lid</span></button>
+            <button class="part"><img src="images/robot/cad-inside.jpg" alt="See-through view of the base with the Arduino Mega, servo driver, breadboard, battery and motors inside"><span>3. Inside the base</span></button>
+            <button class="part"><img src="images/robot/cad-assembly.jpg" alt="Full robot assembly in SolidWorks with the arm holding a block"><span>4. Full assembly</span></button>
+            <button class="part"><img src="images/robot/cad-side.jpg" alt="Side view of the robot assembly with the arm reaching out"><span>5. Side view</span></button>
           </div>
 
           <p class="small-heading robot-sub">The real robot</p>
@@ -254,7 +261,7 @@
         <h2 data-type>SolidWorks projects</h2>
         <p class="section-intro">Parts I designed, drew up for the machine shop, and then built.</p>
 
-        <article class="fixture">
+        <article class="fixture" id="fixture">
           <div class="fixture-top">
             <div class="reveal">
               <h3>CMM Inspection Fixture</h3>
