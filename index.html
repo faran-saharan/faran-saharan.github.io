@@ -53,6 +53,7 @@
       <a href="#top" class="logo">Faran Saharan</a>
       <div class="nav-links">
         <a href="#coding">Coding</a>
+        <a href="#robot">Robot</a>
         <a href="#solidworks">SolidWorks</a>
         <a href="#experience">Experience</a>
         <a href="resume.pdf">Resume</a>
@@ -179,6 +180,69 @@
               <a href="https://github.com/faran-saharan/robot-arm-simulator" class="btn outline">View the code</a>
             </div>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- robot -->
+    <section id="robot" class="band">
+      <div class="wrap">
+        <h2 data-type>Robotics project</h2>
+        <p class="section-intro">A group project for my robotics course: a robot that drives itself through a maze and picks things up with its arm.</p>
+
+        <article class="robot">
+          <div class="robot-top">
+            <figure class="robot-video reveal">
+              <video controls muted playsinline preload="metadata" poster="images/robot/maze-run-poster.jpg">
+                <source src="images/robot/maze-run.mp4" type="video/mp4">
+              </video>
+              <figcaption>The full maze run, uncut. The limit was 3 minutes and ours finished in 1:42.</figcaption>
+            </figure>
+
+            <div class="reveal">
+              <h3>Autonomous Mobile Robot with Robotic Gripper</h3>
+              <p>
+                The robot finds its way through the maze on its own using distance and colour sensors,
+                and picks up objects with its 6-DOF arm.
+              </p>
+              <p class="small-heading">What I did</p>
+              <ul class="list">
+                <li>Wrote the <b>C++</b> code for the navigation and the gripper.</li>
+                <li>Designed the robot in <b>SolidWorks</b>.</li>
+                <li>Did the wiring between the Arduino, the sensors, the motors and the servo driver.</li>
+              </ul>
+
+              <table class="title-block light">
+                <tr><th>Controller</th><td>Arduino Mega 2560</td></tr>
+                <tr><th>Arm</th><td>2-link, 6-DOF</td></tr>
+                <tr><th>Servo driver</th><td>PCA9685</td></tr>
+                <tr><th>Sensors</th><td>4x HC-SR04, colour sensor</td></tr>
+                <tr><th>Drive</th><td>2 motors, differential drive</td></tr>
+                <tr><th>Battery</th><td>1500 mAh</td></tr>
+                <tr><th>Maze time</th><td>1:42 (limit 3:00)</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <p class="small-heading robot-sub">The CAD</p>
+          <div class="parts robot-parts reveal">
+            <button class="part"><img src="images/robot/cad-assembly.jpg" alt="Full robot assembly in SolidWorks with the arm holding a block"><span>Full assembly</span></button>
+            <button class="part"><img src="images/robot/cad-inside.jpg" alt="See-through view of the base with the Arduino Mega, servo driver, breadboard, battery and motors inside"><span>Inside the base</span></button>
+            <button class="part"><img src="images/robot/cad-side.jpg" alt="Side view of the robot assembly with the arm reaching out"><span>Side view</span></button>
+            <button class="part"><img src="images/robot/cad-base.jpg" alt="The base of the robot body"><span>Base</span></button>
+            <button class="part"><img src="images/robot/cad-lid.jpg" alt="The lid of the robot body"><span>Lid</span></button>
+          </div>
+
+          <p class="small-heading robot-sub">The real robot</p>
+          <div class="robot-real">
+            <figure class="tilt reveal from-left">
+              <img src="images/robot/robot-side.jpg" alt="The finished robot from the side, with the arm folded over the body">
+            </figure>
+            <figure class="tilt reveal from-right">
+              <img src="images/robot/robot-front.jpg" alt="The finished robot from the front, showing the wiring, the distance sensors and the colour sensor">
+            </figure>
+          </div>
+          <p class="note light">We added a few sensors while testing, so the real robot has a colour sensor and four distance sensors that aren't all in the CAD.</p>
         </article>
       </div>
     </section>
